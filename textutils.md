@@ -91,3 +91,52 @@ The function is used in the *ngrams_describing_drug* function in *ngrams.py*.
     :param terms_freq: dictionary (str: int) with term frequencies
     :param docs_terms: dictionary (str: int) with number of documents containing term
     :return: float with the tf-idf
+
+# tagging.py
+This file contains functions incorporating functionalities from the flair library into the project. Please note that these functionalities are not available for the time being and will probably be added in the future.
+
+### tagged_sentence
+Tags drug names used in sentences.
+
+    :param sentences: list of strings containing text to tag
+    :param drug_names: list of strings containing drug names
+    :return: list of strings containing tagged sentences, int number of tags added
+
+### build_corpus
+No function description available.
+
+# utils.py
+This file contains most of the utilities used to analyze the text provided by the forum crawler.
+
+### tokenize
+Split text into tokens. By default, the text is split by spacebars.\
+The function is used in the *ngram_dict* function in *ngrams.py*.
+
+    :param text: string text to split
+    :return: list of strings created by splitting text by empty spaces
+
+### get_lemma_dict
+Get lemma dict from given file.\
+This function reads the lemma dicts from the given file, similar to the *get_word_freq* function in *stats.py*. If a word repeats itself, a new lemma is choosen for it based on the frequency of it's appearence. If the current lemma is more popular, it is assigned to the word, otherwise the new lemma is assigned to the word.\
+The function is not used anywhere in the project and the file from which to read the lemma dictionary is not specified.
+
+    :param filename: string containing file name
+    :param split_char: string containing column separation symbol
+    :return: dictionary of type (word: lemma)
+
+### get_narkopedia_map
+Read data from narkopedia and create a dictionary with drug names and alternative names.\
+This function iterates through the current narkopedia dataframe and for every drug cleans it's alternative name and adds it into the dictionary.\
+The function is used directly in one of the interface elements.
+
+    :param narkopedia: dataframe containing narkopedia data, must include "other-forms", "generic-names" and "other-names" columns
+    :return: dictionary containing drug names and respective alternative names
+
+### word_in_context
+Create a tuple with a word's context. The context is defined as a fixed number of words surrounding the analyzed word in the text from the left and the right.\
+The function is used in *words_matching_context* below.
+
+    :param word_index: int index of word in text
+    :param text: list of strings in which to search for context
+    :param width: int radius of context
+    :return: WordInContext tuple with left, right contexts and the word
