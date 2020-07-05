@@ -50,3 +50,18 @@ The function should be used before the *data_pre* function, as it provides the d
     :param save: boolean, True if data is to be saved to file
     :param name: string containing name of file to save to
     :return: dataframe containing merged data
+
+# utils.py
+This file contains some more or less useful functions that load and save files using standard pandas library functions and the pickle library. It was mostly included because of it's use in the original project and it might be removed or changed in the future.
+
+### dump
+Opens the provided file for binary writing and dumps it into the provided object using the pickle library.
+
+### load
+Opens the provided file for binary reading and loads it, then returns it.
+
+### get_data
+Wrapper for the pandas *read_csv* function, reads the provided csv file.
+
+### get_narkopedia
+Wrapper for the pandas *read_json* function, reads narkopedia from the provided json file. 
