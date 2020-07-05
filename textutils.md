@@ -23,3 +23,47 @@ Posts are timestamped in the forum. The crawler gets these timestamps automatica
 
     :param raw_date: string containing date to be processed
     :return: string containing normalized date
+
+# ngrams.py
+This file contains all functions needed for the creation of ngrams in this project.
+
+### build_ngrams
+Build ngrams from tokens.\
+Creates a list of ngram tuples. The function basically turns the provided text into ngrams of required length by iterating through the text and appending words to the current ngram. The text should be lemmatized, but this is not a requirement.\
+This function is used only in the following *ngram_dict* function. It is mostly used in other functions in the library, but can also be a standalone function.
+
+    :param tokens: string to build ngrams from
+    :param length: int length of created ngrams
+    :return: string list of ngrams in tokens
+
+### ngram_dict
+Create a dictionary with ngrams and their number of occurences within given docs.\
+The function creates two lists: one containing ngrams and one containing ngrams' df. They differ in that to the first one all ngrams are appended and to the other only sets of these ngrams. In the end, two Counter dictionaries are returned corresponding to both lists. The first one contains the ngrams and the total number of their occurences and the second the number of documents in the documents (posts).
+
+    :param docs: list of strings containing texts to analise
+    :param length: int length of ngrams to create
+    :return: dictionary of ngrams and their total number of occurrences and dictionary of ngrams and number of docs in which they occurred
+
+### distinctive_ngrams
+Find the most distinctive ngrams when comparing them to another ngram dictionary using a specified metric.\
+This function has no usage in the project and was added directly from the original one.
+
+    :param ngrams: dictionary of ngrams and their total number of occurences
+    :param base_ngrams: dictionary of ngrams and their total number of occurences
+    :param metric: function comparing two ngram counts
+    :return: list of tuples containing ngram and the result of their comparison
+
+### ngrams_describing_drug
+Get ngrams that are most associated with given drugs.\
+The function makes use of the ngram term frequency dictionary described in the *ngram_dict* function above, using posts containing the drug name as input, and creates a list of ngram, score tuples. The score can either be the term frequency od the tfidf.\
+It is also possible to filter out the ngrams containing forbidden words or numbers.
+
+    :param drug_names: list of strings containing drug names (i.e. drug name and it's alternatives)
+    :param posts: list of strings to search for drug names
+    :param doc_freq: dictionary containing ngrams and the number of docs in which they appeared
+    :param sp_tokens: list of strings with forbidden words, leave None to not apply forbidden_filter
+    :param filter_numeric: boolean, True if numbers are to be filtered from ngrams
+    :param length: int length of created ngrams
+    :param top: int number of top matches to return
+    :param metric: string name of metric to use when scoring ngrams
+    :return: list of tuples with ngrams and their score
