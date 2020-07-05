@@ -56,7 +56,8 @@ This function has no usage in the project and was added directly from the origin
 ### ngrams_describing_drug
 Get ngrams that are most associated with given drugs.\
 The function makes use of the ngram term frequency dictionary described in the *ngram_dict* function above, using posts containing the drug name as input, and creates a list of ngram, score tuples. The score can either be the term frequency od the tfidf.\
-It is also possible to filter out the ngrams containing forbidden words or numbers.
+It is also possible to filter out the ngrams containing forbidden words or numbers.\
+This function is used directly in the *stats* module.
 
     :param drug_names: list of strings containing drug names (i.e. drug name and it's alternatives)
     :param posts: list of strings to search for drug names
