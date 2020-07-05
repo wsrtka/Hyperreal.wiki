@@ -68,3 +68,26 @@ This function is used directly in the *stats* module.
     :param top: int number of top matches to return
     :param metric: string name of metric to use when scoring ngrams
     :return: list of tuples with ngrams and their score
+
+# stats.py
+This file contains term metrics functions.
+
+### get_word_freq
+Get the frequencies of words in filename.\
+This function loads the word frequency from the provided file.\
+**The function is not used in the project and there is no data regarding the file.**
+
+    :param filename: string containing the file name
+    :param split_char: string containing column separation symbol
+    :return: dictionary of type (word: frequency)
+
+# get_tf_idf
+Compute the product of term frequency and inverse data frequency.\
+This function computes the above term according to the formula: log((1 + docs_count) / (1 + docs_terms[term])) + 1.\
+The function is used in the *ngrams_describing_drug* function in *ngrams.py*.
+
+    :param docs_count: int with the number of docs
+    :param term: string for which we compute the tf-idf
+    :param terms_freq: dictionary (str: int) with term frequencies
+    :param docs_terms: dictionary (str: int) with number of documents containing term
+    :return: float with the tf-idf
