@@ -1,1 +1,8 @@
-Welcome to the Hyperreal wiki!
+Welcome to the Hyperreal wiki!\
+Please check the sidebar for more info on the project files.\
+
+### TO-DO List
+1. datautils -> utils.py - improve it or remove it
+2. datautils -> preprocess.py - make get_data function more ubiqutous
+3. textutils -> ngrams.py - understand and improve distinctive_ngrams function
+4. textutils -> stats.py - improve get_word_freq function, find the appropriate file for it
