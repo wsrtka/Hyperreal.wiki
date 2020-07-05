@@ -6,3 +6,6 @@ Please check the sidebar for more info on the project files.\
 2. datautils -> preprocess.py - make get_data function more ubiqutous
 3. textutils -> ngrams.py - understand and improve distinctive_ngrams function
 4. textutils -> stats.py - improve get_word_freq function, find the appropriate file for it
+5. textutils -> tagging.py - add flair functionalities
+6. textutils -> utils.py - specify the get_lemma_dict file
+
