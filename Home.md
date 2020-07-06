@@ -8,4 +8,5 @@ Please check the sidebar for more info on the project files.\
 4. textutils -> stats.py - improve get_word_freq function, find the appropriate file for it
 5. textutils -> tagging.py - add flair functionalities
 6. textutils -> utils.py - specify the get_lemma_dict file
-
+7. textutils -> utils.py - make use of clear_tags and find_phrase functions
+8. textutils -> utils.py - remove redundant get_other_form_dict function
