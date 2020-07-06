@@ -134,9 +134,58 @@ The function is used directly in one of the interface elements.
 
 ### word_in_context
 Create a tuple with a word's context. The context is defined as a fixed number of words surrounding the analyzed word in the text from the left and the right.\
-The function is used in *words_matching_context* below.
+The function is used in both *get_keywords_contexts* and *words_matching_context* below.
 
     :param word_index: int index of word in text
     :param text: list of strings in which to search for context
     :param width: int radius of context
     :return: WordInContext tuple with left, right contexts and the word
+
+### get_keywords_contexts
+Get contexts of key words.\
+This function takes in a text and then tokenizes and lemmatizes it. Afterwards WordInContext tuples are created using the function *word_in_context* above.\
+The function is not used in this project.
+
+    :param lemma_dict: current lemma dictionary of type (word: lemma)
+    :param text: string containing the text to analise
+    :param width: int radius of context
+    :param keywords: list of strings containing keywords for which we need contexts
+    :return: list of WordInContext tuple
+
+### compare_context
+Compare contexts of two WordInContext tuples. The contexts' words don't have to be in the same order, as the function compares sets of words extracted from the contexts.\
+This function is used in *words_matching_context* below.
+
+    :param a: WordInContext tuple
+    :param b: WordInContext tuple
+    :return: True if contexts match
+
+### words_matching_context
+Find words which match given contexts.\
+For a given list of WordInContext tuples this function builds and compares WordInContext tuples build from the input text. If a word in the text has the same context as any word in the input list, it is appended to a list and returned.\
+This function is used in *get_new_names* below to find potential new drug names.
+
+    :param text: string containing text to analise
+    :param contexts: list of WordInContext tuples to compare contexts to, must be same width as width param
+    :param width: int width of contexts
+    :param lemma_dict: current lemma dictionary of type (word: lemma)
+    :return: list of strings containing words which match any of the given contexts
+
+### get_new_names
+Get a list of new potential names for keywords (i.e. drug names for drugs).\
+This function finds a list of new potential names based on contexts of the input keywords. It can also be used for finding synonyms in general.\
+The function is not used in this project.
+
+    :param texts: list of string lists containing texts to analise
+    :param contexts: list of WordInContext tuples to compare contexts to, must be same width as width param
+    :param keywords: list of strings containing words we are looking for alternatives for
+    :param width: int width of contexts
+    :param lemma_dict: current lemma dictionary of type (word: lemma)
+    :return:
+
+### clear_tags
+Clear text of tags created by crawler using the re library.\
+This is a function used in the original project and has no real use anymore. It was kept because it may be of use if adapted to the current version.
+
+    :param text: string containing text to clear of rags
+    :return: string of cleared text
