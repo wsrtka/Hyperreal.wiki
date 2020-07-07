@@ -189,3 +189,56 @@ This is a function used in the original project and has no real use anymore. It 
 
     :param text: string containing text to clear of rags
     :return: string of cleared text
+
+### find_phrase
+Print the text with highlighted phrase occurrences.\
+This is a function used in the original project and has no real use anymore. It was kept because it may be of use if adapted to the current version.
+
+    :param column: the column containing texts to analise
+    :param phrase: string with phrase to highlight
+    :param df: dataframe containing texts in which to search for phrase occurrences
+    :param limit: int number limiting the amount of posts to analise
+    :return: print the text with highlighted phrase
+
+### get_other_form_dict
+Get a dictionary with other names for a drug and alternative forms of the drug name.\
+This function is redundant (with *get_narkopedia_map*) and will be removed in the future.
+
+    :param drugs: dataframe containing drug data (narkopedia)
+    :return: dictionary (string: {string, string}) of drug name and alternative name forms and names
+
+### search
+Find docs containing matching query.\
+This function makes use of the TextSearch library to find a given string, contained in the input list, in the given texts.
+The function is used in *ngrams_describing_drug* in *ngrams.py*.
+
+    :param query: list of strings a doc has to contain to be returned
+    :param docs: list of strings (docs) to be searched
+    :return: list containing docs with query
+
+### find_drug_forums
+Find forums with names containing names of drugs.\
+This function finds the forums about a drug. The forums are named after the drugs they are about, so this is a good way of finding the forums needed for detailed analysis. It uses a couple of predicates connected with the *or* operator to find the relevant forums.\
+The function is currently not used in the project.
+
+    :param drugs_name: list of strings containing drugs name
+    :param forums: dataframe with forum data, including forum names
+    :return: dataframe of forum infos with looked-for names
+
+### get_sentences
+Get sentences from posts.\
+This functions takes the posts and preprocesses them using the nlp library. During this preprocess sentences are created, which are themselves cleaned using gensim and appended to the result list.\
+The function is used directly in the interface.
+
+    :param posts: dataframe with posts data
+    :param content_col: string containing content column name
+    :return: array of strings containing sentences
+
+### term_filter
+Checks if given terms are valid using predicate.\
+This function creates a list of terms that do not fulfill the predicate (lambda function) passed as the argument and compares it to an empty list. \
+The function is used in *ngrams_describing_drug* in *ngrams.py*.
+
+    :param terms: list of string terms to check
+    :param predicate: function representing condition a term has to fulfill in order to be valid
+    :return: True if all of the terms fulfill condition
