@@ -242,3 +242,68 @@ The function is used in *ngrams_describing_drug* in *ngrams.py*.
     :param terms: list of string terms to check
     :param predicate: function representing condition a term has to fulfill in order to be valid
     :return: True if all of the terms fulfill condition
+
+# word2vec.py
+
+### load_model_from_file
+Load a word2vec model from file.\
+This function is useing the gensim library to load a word2vec model from the specified file. The file can be found [here](https://fasttext.cc/docs/en/pretrained-vectors.html).\
+The function is crucial in using the word2vec model and should obviously be used first when loading one.
+
+    :param filename: string containing file name with model
+    :return: model of keyed vectors
+
+### finetuned_model
+Creates a drug model based on the model provided, saves it to file.\
+This function creates a new word2vec model and improves it. It should be used before using the model for detection of new drug names and symptoms.
+
+    :param model: base model on top of which to build the new one
+    :param sentences: list of string sentences to build the vocabulary of the new model with
+    :param vector_file: string name of file containing vectors to intersect
+    :param save_format: string format of vectors for saving
+    :param save_file: string file name for saving
+    :param size: int parameter for new model creation
+    :param min_count: int parameter for new model creation
+    :return: new drug model
+
+### find_new_drug_names
+Find new potential drug names based on current drug names and word2vec model.\
+This function finds new drug names using the word2vec model and appends the words it found most probable to be drug names to the result list. It also filters the words by checking if they are already known drug names, if they are whitelisted and if they end in a "bad vowel", which could indicate a case other than nominative. Words which are too short are also filtered out.\
+This function is directly used in the interface.
+
+    :param drug_names: list of current analysed drug names
+    :param model: current word2vec model
+    :param top: similar matching parameter
+    :return: array of strings containing potential new drug names
+
+### find_similar_words
+Find words similar to the given word.\
+This function uses a queue of word and level number tuples to determine the most similar words to the given one. Depending on the *max_depth* parameter, it can return a list of synonyms of the n-th order, where n is the *max_depth*. The returned list does not contain duplicates.\
+The function is used inside of the *find_symptoms* function below.
+
+    :param word: string word to search for similarities for
+    :param model: trained word2vec model
+    :param per_level: int with how many words to analise per similar found
+    :param max_depth: int depth of similarities tree
+    :return: list of strings containing words similar to input word
+
+### find_symptoms
+Finds similar symptoms to the ones provided.\
+This function find similar symptoms using the *find_similar_words* function above. If the new symptoms are the same as the symptoms provided, they are discarded and returned only in the first return list.\
+The function is used directly in the interface.
+
+    :param symptoms: list of string symptoms
+    :param model: trained word2vec model for finding similarities
+    :param synonyms: dictionary of synonyms
+    :param per_level: int with how many words to analise per similar found
+    :param max_depth: int depth of similarities tree
+    :return: list of string similar symptoms
+
+### create_symptom_dict
+Create a dictionary of symptom synonyms.\
+This function uses a synonym dictionary to find the lemma of a given symptom and then uses the lemma to find all words connected to this lemma.\
+The function is not used in this project and will be improved in the future.
+
+    :param symptoms: list of string symptoms
+    :param synonyms: dictionary of synonyms
+    :return: new dictionary of symptom synonyms
