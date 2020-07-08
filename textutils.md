@@ -81,7 +81,7 @@ This function loads the word frequency from the provided file.\
     :param split_char: string containing column separation symbol
     :return: dictionary of type (word: frequency)
 
-# get_tf_idf
+### get_tf_idf
 Compute the product of term frequency and inverse data frequency.\
 This function computes the above term according to the formula: log((1 + docs_count) / (1 + docs_terms[term])) + 1.\
 The function is used in the *ngrams_describing_drug* function in *ngrams.py*.
