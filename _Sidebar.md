@@ -1,8 +1,6 @@
 ***
 [Home](https://github.com/wsrtka/Hyperreal/wiki)
 
-***
-
 [datautils](https://github.com/wsrtka/Hyperreal/wiki/datautils)
 * [preprocess.py](https://github.com/wsrtka/Hyperreal/wiki/datautils#preprocesspy)
 * [utils.py](https://github.com/wsrtka/Hyperreal/wiki/datautils#utilspy)
