@@ -13,3 +13,8 @@ Please check the sidebar for more info on the project files.
 9. textutils -> word2vec.py - improve create_synonym_dict function
 10. overview -> stats.py - remove generate_word_cloud function
 11. overview -> user.py - add threading to get_drug_correlation function
+
+### Future wiki expansion
+1. Add library tutorials
+2. Add crawler description pages and tutorial
+3. Add interface description pages
