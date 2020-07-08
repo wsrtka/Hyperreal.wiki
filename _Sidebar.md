@@ -1,6 +1,4 @@
-
 ***
-
 [Home](https://github.com/wsrtka/Hyperreal/wiki)
 
 ***
@@ -25,3 +23,5 @@
 * [tagging.py](https://github.com/wsrtka/Hyperreal/wiki/textutils#taggingpy)
 * [utils.py](https://github.com/wsrtka/Hyperreal/wiki/textutils#utilspy)
 * [word2vec.py](https://github.com/wsrtka/Hyperreal/wiki/textutils#word2vecpy)
+
+***
