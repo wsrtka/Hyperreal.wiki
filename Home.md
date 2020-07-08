@@ -1,5 +1,5 @@
 Welcome to the Hyperreal wiki!\
-Please check the sidebar for more info on the project files.\
+Please check the sidebar for more info on the project files.
 
 ### TO-DO List
 1. datautils -> utils.py - improve it or remove it
