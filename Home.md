@@ -11,3 +11,5 @@ Please check the sidebar for more info on the project files.\
 7. textutils -> utils.py - make use of clear_tags and find_phrase functions
 8. textutils -> utils.py - remove redundant get_other_form_dict function
 9. textutils -> word2vec.py - improve create_synonym_dict function
+10. overview -> stats.py - remove generate_word_cloud function
+11. overview -> user.py - add threading to get_drug_correlation function
